@@ -1,0 +1,7 @@
+1 07:00Z Prefect->Postgres: Pyth+Jupiter price, Helius TPS/fees/mints, Dune DEX vol, Coinglass funding/OI, LunarCrush sentiment, DefiLlama stables
+2 z vs 30d same-weekday mean/sd; Sundays stay quiet
+3 Act only on |z|>=2.5 in 2+ feeds, funding flip with OI +15%, stables -3% d/d
+4 Only triggers hit Claude Haiku: 4-line brief, $0 flat days
+5 P1 (price+2 feeds) PagerDuty, P2 Slack #sol-alerts, rest 07:15Z digest, sent even if empty
+6 Dedupe metric+direction, 12h mute, re-arm at 1.5x |z|
+7 Retry 3x/2s, cache under Dune/Helius caps, gaps alert LOW_CONF, 2 missed Healthchecks.io pings page on-call
